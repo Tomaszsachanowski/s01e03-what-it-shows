@@ -32,11 +32,13 @@
       <h2>Problem 1: day-first dates are parsed month-first</h2>
       <p><strong>379 reports.</strong> The shared parser reads every date as <code>MM/DD</code>.
       All 11 tenants use a day-first locale, so a date such as <code>7 June</code> can become
-      <code>6 July</code> in the generated invite or reminder.</p>
+      <code>6 July</code> in the generated invite or reminder.
+      Tracked in <a href="https://github.com/Tomaszsachanowski/s01e03-what-it-shows/issues/1">GitHub issue #1</a>.</p>
       <h2>Problem 2: the booking-v3 date hint disagrees with the tenant</h2>
       <p><strong>33 reports.</strong> Three day-first tenants use <code>booking-v3</code>, whose
       date-field hint says <code>MM/DD/YYYY</code>. Reports submitted through that form are
-      classified as <code>hint</code>.</p>
+      classified as <code>hint</code>.
+      Tracked in <a href="https://github.com/Tomaszsachanowski/s01e03-what-it-shows/issues/2">GitHub issue #2</a>.</p>
       <h2>Method and evidence</h2>
       <ul>
         <li>Deduplicate by report ID before counting. The 15 duplicate rows are exact copies.</li>

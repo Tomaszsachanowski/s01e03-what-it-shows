@@ -25,11 +25,15 @@ count is **412 unique reports**, not 427. Every unique report was merged into #4
 locale, so a date such as `7 June` can become `6 July` in the generated invite or reminder.
 The affected reports are the reports classified as `parser` by the tenant-aware triage logic.
 
+Tracked in [GitHub issue #1](https://github.com/Tomaszsachanowski/s01e03-what-it-shows/issues/1).
+
 ## Problem 2: the booking-v3 date hint disagrees with the tenant
 
 **33 reports.** Three day-first tenants use `booking-v3`, whose date-field hint says
 `MM/DD/YYYY`. Reports submitted through that form are classified as `hint`; the form's guidance
 causes a different failure from the shared parser.
+
+Tracked in [GitHub issue #2](https://github.com/Tomaszsachanowski/s01e03-what-it-shows/issues/2).
 
 ## Method and evidence
 
