@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>#4471 · two date problems</title>
+    <style>
+      :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; }
+      body { margin: 0 auto; max-width: 860px; padding: 2rem 1.25rem 4rem; color: #202124; }
+      h1, h2 { line-height: 1.2; }
+      table { border-collapse: collapse; margin: 1.5rem 0; width: 100%; }
+      th, td { border: 1px solid #d0d7de; padding: .55rem .7rem; text-align: left; }
+      th { background: #f6f8fa; }
+      code { background: #f6f8fa; padding: .1rem .25rem; }
+      .sum { font-size: 1.1rem; }
+      .stamp { color: #57606a; font: .9rem ui-monospace, monospace; margin-top: 2rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>What #4471 actually contains</h1>
+      <p>The export has <strong>427 rows</strong>. Fifteen rows repeat an existing report ID exactly,
+      so the desk's count is <strong>412 unique reports</strong>, not 427. Every unique report was
+      merged into #4471.</p>
+      <table>
+        <thead><tr><th>problem</th><th>reports</th><th>intake tags</th><th>tenants</th><th>period</th></tr></thead>
+        <tbody>
+          <tr><td><code>parser</code></td><td>379</td><td>parser ×356 · hint ×23</td><td>11</td><td>2026-04-01 → 2026-10-04</td></tr>
+          <tr><td><code>hint</code></td><td>33</td><td>hint ×18 · parser ×15</td><td>3</td><td>2026-04-17 → 2026-09-22</td></tr>
+        </tbody>
+      </table>
+      <h2>Problem 1: day-first dates are parsed month-first</h2>
+      <p><strong>379 reports.</strong> The shared parser reads every date as <code>MM/DD</code>.
+      All 11 tenants use a day-first locale, so a date such as <code>7 June</code> can become
+      <code>6 July</code> in the generated invite or reminder.</p>
+      <h2>Problem 2: the booking-v3 date hint disagrees with the tenant</h2>
+      <p><strong>33 reports.</strong> Three day-first tenants use <code>booking-v3</code>, whose
+      date-field hint says <code>MM/DD/YYYY</code>. Reports submitted through that form are
+      classified as <code>hint</code>.</p>
+      <h2>Method and evidence</h2>
+      <ul>
+        <li>Deduplicate by report ID before counting. The 15 duplicate rows are exact copies.</li>
+        <li>Determine the cause from the tenant directory, locale, form, and channel.</li>
+        <li>Keep the two problems separate even though the desk merged them into one ticket.</li>
+      </ul>
+      <p class="stamp">desk ref <b>DR-G9DF-VTHP</b></p>
+    </main>
+  </body>
+</html>

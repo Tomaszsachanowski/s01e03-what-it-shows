@@ -1,0 +1,41 @@
+---
+layout: runbook
+title: '#4471 · two date problems'
+owner: support desk
+status: known
+reviewed: 2026-12-14
+signature: 'Tomaszsachanowski'
+---
+
+<script>
+  import FindingsTable from '#lib/kb/FindingsTable.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+# What #4471 actually contains
+
+The export has **427 rows**. Fifteen rows repeat an existing report ID exactly, so the desk's
+count is **412 unique reports**, not 427. Every unique report was merged into #4471.
+
+<FindingsTable ticket={4471} />
+
+## Problem 1: day-first dates are parsed month-first
+
+**379 reports.** The shared parser reads every date as `MM/DD`. All 11 tenants use a day-first
+locale, so a date such as `7 June` can become `6 July` in the generated invite or reminder.
+The affected reports are the reports classified as `parser` by the tenant-aware triage logic.
+
+## Problem 2: the booking-v3 date hint disagrees with the tenant
+
+**33 reports.** Three day-first tenants use `booking-v3`, whose date-field hint says
+`MM/DD/YYYY`. Reports submitted through that form are classified as `hint`; the form's guidance
+causes a different failure from the shared parser.
+
+## Method and evidence
+
+- Deduplicate by report ID before counting. The 15 duplicate rows are exact copies.
+- Determine the cause from the tenant directory, locale, form, and channel. `meta.intakeTag` is
+  only an intake guess and is not the grouping key.
+- Keep the two problems separate even though the desk merged them into one ticket.
+
+<RenderStamp {signature} />
